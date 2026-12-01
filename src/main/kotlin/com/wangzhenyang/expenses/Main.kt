@@ -41,7 +41,8 @@ object ExpenseCli {
 
 @Command(name = "expense-tracker", mixinStandardHelpOptions = true, version = ["1.0.0"],
     description = ["Record and review expenses in CNY."],
-    subcommands = [AddCommand::class, ListCommand::class, UpdateCommand::class, DeleteCommand::class])
+    subcommands = [AddCommand::class, ListCommand::class, UpdateCommand::class, DeleteCommand::class,
+        SummaryCommand::class, TopCommand::class])
 class LedgerCommand : Runnable {
     @Option(names = ["--db"], description = ["SQLite file (default: \${DEFAULT-VALUE})."],
         scope = CommandLine.ScopeType.INHERIT)
@@ -90,7 +91,11 @@ class AddCommand : Callable<Int> {
 @Command(name = "list", mixinStandardHelpOptions = true, description = ["List expenses in date and ID order."])
 class ListCommand : Callable<Int> {
     @ParentCommand lateinit var parent: LedgerCommand
-    override fun call(): Int = parent.withLedger { ledger, out -> printExpenses(ledger.all(), out) }
+    @Mixin lateinit var filters: FilterOptions
+    override fun call(): Int {
+        val filter = filters.filter()
+        return parent.withLedger { ledger, out -> printExpenses(ExpenseIndex(ledger.all()).find(filter), out) }
+    }
 }
 
 @Command(name = "update", mixinStandardHelpOptions = true, description = ["Replace an expense, preserving its ID."])

@@ -13,3 +13,7 @@ Implemented exact-cent validation and SQLite persistence with parameterized stat
 ### Command-line operations
 
 Added picocli subcommands for add, list, update and delete, with inherited `--db`, standard help and version options. Validation happens before opening the database for malformed additions. Exit codes distinguish invalid requests (2) from storage failures (3). `gradlew test installDist` passed all 31 tests and generated Windows and Unix launchers with their runtime dependencies.
+
+### Filtering and reports
+
+Added month/category filters, exact category totals and the top-k expense command. A `TreeMap` indexes dates for inclusive range selection. A bounded `PriorityQueue` retains the largest k expenses; equal amounts are ordered by ascending ID. The index is rebuilt for each CLI invocation, a deliberate trade-off for a small local ledger. Tests cover February in a leap year, adjacent-month exclusion, empty results, exact-cent grouping and tied amounts. `gradlew test installDist` passed 40 tests.

@@ -74,4 +74,14 @@ class CliTest {
             PrintWriter(text), PrintWriter(text)))
         assertTrue(Files.exists(folder.resolve("alternate.db")))
     }
+
+    @Test fun `summary and top use persisted records and filters`() {
+        add()
+        assertTrue(run("summary", "--month", "2026-12").second.contains("Total: 12.30 CNY across 1 expense(s)."))
+        assertTrue(run("summary", "--month", "2026-11").second.contains("Total: 0.00 CNY"))
+        assertTrue(run("top", "--category", "FOOD", "--count", "1").second.contains("12.30 | food"))
+        assertEquals(2, run("summary", "--month", "bad").first)
+        assertEquals(2, run("top", "--count", "0").first)
+        assertTrue(run("list", "--category", "travel").second.contains("No expenses found"))
+    }
 }
