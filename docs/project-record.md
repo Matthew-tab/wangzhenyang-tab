@@ -5,3 +5,7 @@
 Selected expense tracking because amount validation, persistence and monthly summaries provide meaningful command-line behaviour to test. The application uses one currency (CNY) and stores exact integer cents in SQLite. Monetary input accepts at most two decimal places. Gradle and JDK versions are fixed for reproducibility.
 
 Work starts on this date. This record is updated alongside development and records completed checks with their actual results.
+
+### Expense model and storage
+
+Implemented exact-cent validation and SQLite persistence with parameterized statements. Reopening the database, updating/deleting missing IDs, a future schema version and writes through two connections are covered by tests. `gradlew test --write-locks` passed 24 tests. The Gradle distribution checksum matches the published SHA-256. The first helper invocation failed because Windows PowerShell 5 read a UTF-8 script containing a Chinese path as the local code page. Running the same helper with PowerShell 7 resolved the path issue.
