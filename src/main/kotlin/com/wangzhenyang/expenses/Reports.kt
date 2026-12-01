@@ -84,7 +84,8 @@ class SummaryCommand : Callable<Int> {
     }
 }
 
-@Command(name = "top", mixinStandardHelpOptions = true, description = ["Show largest expenses; ties use the lower ID first."])
+@Command(name = "top", mixinStandardHelpOptions = true,
+    description = ["Show largest expenses; ties use the lower ID first."])
 class TopCommand : Callable<Int> {
     @ParentCommand lateinit var parent: LedgerCommand
     @Mixin lateinit var filters: FilterOptions

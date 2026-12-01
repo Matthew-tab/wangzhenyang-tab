@@ -17,3 +17,11 @@ Added picocli subcommands for add, list, update and delete, with inherited `--db
 ### Filtering and reports
 
 Added month/category filters, exact category totals and the top-k expense command. A `TreeMap` indexes dates for inclusive range selection. A bounded `PriorityQueue` retains the largest k expenses; equal amounts are ordered by ascending ID. The index is rebuilt for each CLI invocation, a deliberate trade-off for a small local ledger. Tests cover February in a leap year, adjacent-month exclusion, empty results, exact-cent grouping and tied amounts. `gradlew test installDist` passed 40 tests.
+
+### Quality checks and course alignment
+
+The first Detekt run failed with four long-line findings and a spread-operator finding. Long lines were split, and the required picocli varargs call received a local suppression with a reason. Adding a coverage check initially left a missing closing brace in the Gradle script; restoring it allowed configuration to compile. A later concurrent-writer test exceeded Detekt's nesting limit, so the thread coordination was moved into a named helper. These were actual failures, and the logs are retained with the experiment evidence.
+
+The final local build passed 44 test invocations, including a separate JVM process test, two simultaneous SQLite writers and comparison of heap results with a full sort. The build now checks an 80% line-coverage threshold and runs Detekt with zero outstanding findings. GitHub Actions is configured to build on Windows and Ubuntu.
+
+Reviewed the supplied Lectures 2, 3, 5, 6, 7 and 8. The implementation follows the course's source/test separation, dependency management, GitHub Flow, repeatable builds and versioned delivery. Gradle is used because the CA1 brief explicitly requires it. The small CLI remains the application scope. The two Lecture 5 files are byte-identical.

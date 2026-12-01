@@ -24,9 +24,23 @@ application { mainClass.set("com.wangzhenyang.expenses.MainKt") }
 
 tasks.test {
     useJUnitPlatform()
+    systemProperty("app.classpath", sourceSets.main.get().runtimeClasspath.asPath)
     finalizedBy(tasks.jacocoTestReport)
     testLogging { events("failed", "skipped") }
 }
+
+tasks.jacocoTestCoverageVerification {
+    dependsOn(tasks.test)
+    violationRules {
+        rule {
+            limit {
+                counter = "LINE"
+                minimum = "0.80".toBigDecimal()
+            }
+        }
+    }
+}
+tasks.check { dependsOn(tasks.jacocoTestCoverageVerification) }
 
 jacoco { toolVersion = "0.8.12" }
 tasks.jacocoTestReport {

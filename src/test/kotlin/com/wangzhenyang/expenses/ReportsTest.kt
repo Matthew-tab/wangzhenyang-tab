@@ -16,7 +16,8 @@ class ReportsTest {
     }
 
     @Test fun `date index orders dates and uses id as a tie breaker`() {
-        val expenses = listOf(expense(3, "2026-12-02", "1"), expense(2, "2026-12-01", "1"), expense(1, "2026-12-01", "1"))
+        val expenses = listOf(expense(3, "2026-12-02", "1"),
+            expense(2, "2026-12-01", "1"), expense(1, "2026-12-01", "1"))
         assertEquals(listOf(1L, 2L, 3L), ExpenseIndex(expenses).find(ExpenseFilter()).map { it.id })
     }
 
@@ -49,6 +50,14 @@ class ReportsTest {
     @Test fun `invalid top counts are rejected`() {
         assertThrows(IllegalArgumentException::class.java) { largestExpenses(emptyList(), 0) }
         assertThrows(IllegalArgumentException::class.java) { largestExpenses(emptyList(), 101) }
+    }
+
+    @Test fun `bounded heap matches a full sort for many amounts and ties`() {
+        val expenses = (1L..200L).map { expense(it, "2026-12-01", ((it * 37) % 23 + 1).toString()) }
+        val expected = expenses.sortedWith(compareByDescending<Expense> { it.data.cents }.thenBy { it.id })
+        for (count in listOf(1, 3, 20, 100)) {
+            assertEquals(expected.take(count), largestExpenses(expenses, count))
+        }
     }
 
     @Test fun `filter options normalize category and reject malformed months`() {

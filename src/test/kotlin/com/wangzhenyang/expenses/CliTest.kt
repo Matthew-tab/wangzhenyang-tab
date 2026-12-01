@@ -20,7 +20,8 @@ class CliTest {
         return code to text.toString()
     }
 
-    private fun add() = run("add", "--date", "2026-12-01", "--amount", "12.30", "--category", "food", "--note", "Lunch with friends")
+    private fun add() = run("add", "--date", "2026-12-01", "--amount", "12.30",
+        "--category", "food", "--note", "Lunch with friends")
 
     @Test fun `help and version do not create a database`() {
         assertTrue(run("--help").second.contains("Record and review"))
