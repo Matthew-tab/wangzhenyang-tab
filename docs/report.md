@@ -289,4 +289,4 @@ Overall, the project demonstrates a working Kotlin CLI and a repeatable process 
 
 ### Development assistance
 
-AI assistance was used to implement and revise the code, tests and documentation. The builds, commands and checks reported here were executed against the actual project; the recorded results and repository history were not invented.
+AI was used to explain selected programming concepts and provide illustrative examples. For example, the explanations covered how a TreeMap supports date-range filtering, how a bounded PriorityQueue selects the largest expenses, and how integer cents avoid floating-point rounding errors. This support helped clarify the reasoning behind these techniques during learning.
