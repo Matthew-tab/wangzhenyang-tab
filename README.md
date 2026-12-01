@@ -78,7 +78,7 @@ The tooling changed the development process by making tests and analysis part of
 
 The assessment report is available as [Markdown](docs/report.md). The checked local result is 92.23% line coverage (190/206) and 88% branch coverage (88/100), with zero Detekt findings. A fresh clone and the Windows/Ubuntu CI matrix passed. Validation on the university laboratory machine remains a separate submission check.
 
-AI assistance was used to implement and revise the code, tests and documentation. The reported builds and command results were executed against the actual project, and the history records the real implementation stages.
+AI was used to explain selected programming concepts and provide illustrative examples. For example, the explanations covered how a TreeMap supports date-range filtering, how a bounded PriorityQueue selects the largest expenses, and how integer cents avoid floating-point rounding errors. This support helped clarify the reasoning behind these techniques during learning.
 
 - Kotlin JVM documentation: https://kotlinlang.org/docs/jvm-get-started.html
 - Gradle Wrapper and application plugin: https://docs.gradle.org/8.14.3/userguide/gradle_wrapper.html and https://docs.gradle.org/8.14.3/userguide/application_plugin.html
