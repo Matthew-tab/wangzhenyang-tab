@@ -20,6 +20,8 @@ fun main(args: Array<String>) {
 }
 
 object ExpenseCli {
+    // picocli exposes execute(String...); one small argument-array copy is required at this boundary.
+    @Suppress("SpreadOperator")
     fun execute(args: Array<String>, out: PrintWriter = PrintWriter(System.out, true),
                 err: PrintWriter = PrintWriter(System.err, true)): Int {
         val command = CommandLine(LedgerCommand())
@@ -39,7 +41,7 @@ object ExpenseCli {
     }
 }
 
-@Command(name = "expense-tracker", mixinStandardHelpOptions = true, version = ["1.0.0"],
+@Command(name = "wangzhenyang-tab", mixinStandardHelpOptions = true, version = ["1.0.0"],
     description = ["Record and review expenses in CNY."],
     subcommands = [AddCommand::class, ListCommand::class, UpdateCommand::class, DeleteCommand::class,
         SummaryCommand::class, TopCommand::class])
@@ -132,6 +134,9 @@ fun printExpenses(expenses: List<Expense>, out: PrintWriter) {
         return
     }
     out.println("ID | DATE | AMOUNT (CNY) | CATEGORY | NOTE")
-    expenses.forEach { out.println("${it.id} | ${it.data.date} | ${formatMoney(it.data.cents)} | ${it.data.category} | ${it.data.note}") }
+    expenses.forEach {
+        out.println("${it.id} | ${it.data.date} | ${formatMoney(it.data.cents)} | " +
+            "${it.data.category} | ${it.data.note}")
+    }
     out.println("${expenses.size} expense(s).")
 }

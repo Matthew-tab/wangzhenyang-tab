@@ -2,6 +2,9 @@ package com.wangzhenyang.expenses
 
 import java.nio.file.Path
 import java.sql.DriverManager
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
@@ -54,5 +57,41 @@ class SqliteLedgerTest {
             connection.createStatement().use { it.execute("PRAGMA user_version=99") }
         }
         assertThrows(IllegalArgumentException::class.java) { SqliteLedger.open(path) }
+    }
+
+    @Test fun `concurrent writers preserve every committed expense`() {
+        val path = folder.resolve("concurrent.db")
+        SqliteLedger.open(path).use { first ->
+            SqliteLedger.open(path).use { second ->
+                insertConcurrently(listOf(first, second))
+                val expenses = first.all()
+                assertEquals(40, expenses.size)
+                assertEquals(40, expenses.map { it.id }.toSet().size)
+                assertEquals(4000L, summarize(expenses).total)
+            }
+        }
+    }
+
+    private fun insertConcurrently(ledgers: List<SqliteLedger>) {
+        val executor = Executors.newFixedThreadPool(2)
+        try {
+            val start = CountDownLatch(1)
+            val writers = ledgers.map { ledger ->
+                executor.submit { start.await(); repeat(20) { ledger.add(draft("1")) } }
+            }
+            start.countDown()
+            writers.forEach { it.get(15, TimeUnit.SECONDS) }
+        } finally {
+            executor.shutdownNow()
+        }
+    }
+
+    @Test fun `SQL-like text remains ordinary note data`() {
+        val input = ExpenseDraft.parse("2026-12-01", "1", "food", "'); DROP TABLE expenses; --")
+        SqliteLedger.open(folder.resolve("injection.db")).use { ledger ->
+            ledger.add(input)
+            assertEquals(input, ledger.all().single().data)
+            assertEquals(2L, ledger.add(draft()).id)
+        }
     }
 }
