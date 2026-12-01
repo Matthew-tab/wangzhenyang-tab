@@ -1,0 +1,13 @@
+build:
+  maxIssues: 0
+
+style:
+  MagicNumber:
+    active: false
+  WildcardImport:
+    active: true
+
+complexity:
+  LongParameterList:
+    functionThreshold: 7
+    constructorThreshold: 7
