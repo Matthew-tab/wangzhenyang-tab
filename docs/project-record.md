@@ -25,3 +25,13 @@ The first Detekt run failed with four long-line findings and a spread-operator f
 The final local build passed 44 test invocations, including a separate JVM process test, two simultaneous SQLite writers and comparison of heap results with a full sort. The build now checks an 80% line-coverage threshold and runs Detekt with zero outstanding findings. GitHub Actions is configured to build on Windows and Ubuntu.
 
 Reviewed the supplied Lectures 2, 3, 5, 6, 7 and 8. The implementation follows the course's source/test separation, dependency management, GitHub Flow, repeatable builds and versioned delivery. Gradle is used because the CA1 brief explicitly requires it. The small CLI remains the application scope. The two Lecture 5 files are byte-identical.
+
+### Release verification
+
+All four feature pull requests were merged. A fresh clone of main at bdf7e4b built with `clean build installDist --no-daemon` in 36 seconds and the installed launcher returned version 1.0.0. No local source files or build directory were copied into that clone; the Gradle dependency cache was shared. The working tree remained clean.
+
+The functional run added five records, excluded the November record from the December summary, and returned 40.90 CNY. Invalid precision, an impossible date and a missing ID each returned exit code 2 without changing that total. Updating one expense and deleting another produced 38.10 CNY across three December records. The source transcript was saved. Initial full-desktop captures showed an unrelated window, so those captures were rejected; the report instead uses clearly labelled browser views of the actual saved transcript.
+
+Windows and Ubuntu CI passed. The first workflow reported Action runtime deprecations. Checkout and Java setup were upgraded, and the uploader required a further change from v5 to v7.0.2 after checking its official Node 24 configuration. Run 46631053120 passed both matrix jobs without the earlier warnings. This is recorded in maintenance PR #5 alongside the report and evidence images.
+
+The Markdown report was exported to PDF and its pages were rendered for visual checking. All entries here describe work performed on 1 December 2026; they do not represent earlier weekly sessions or verification on a university laboratory computer.

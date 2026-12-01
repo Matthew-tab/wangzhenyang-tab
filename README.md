@@ -66,7 +66,7 @@ The local verification completed 44 JUnit test invocations with no failures. The
 - `build/reports/jacoco/test/html/index.html`
 - `build/reports/detekt/detekt.html`
 
-Detekt uses the default rule set plus the configuration in `config/detekt.yml`. There is one documented `SpreadOperator` suppression at the picocli Java-varargs boundary. The `MagicNumber` style rule is disabled because this small application expresses CLI limits and test examples directly; correctness checks remain active. There is no analysis baseline hiding findings. The coverage threshold is a project decision, not a claim of exhaustive testing.
+Detekt uses the default rule set plus the configuration in `config/detekt.yml`. There is one documented `SpreadOperator` suppression at the picocli Java-varargs boundary. The `MagicNumber` style rule is disabled because this small application expresses CLI limits and test examples directly; correctness checks remain active. The long-parameter threshold is seven. There is no analysis baseline hiding findings. The coverage threshold is a project decision, not a claim of exhaustive testing.
 
 ## Development and release
 
@@ -75,6 +75,10 @@ Feature branches are merged through pull requests. See [the branching model](doc
 The tooling changed the development process by making tests and analysis part of the build command. For example, Detekt initially rejected long lines and a deeply nested concurrency test. Those findings led to smaller expressions and an extracted test helper. The test suite also provides repeatable checks for cases that would otherwise need manual re-entry, such as leap-day filtering and exact decimal totals.
 
 ## References
+
+The assessment report is available as [Markdown](docs/report.md). The checked local result is 92.23% line coverage (190/206) and 88% branch coverage (88/100), with zero Detekt findings. A fresh clone and the Windows/Ubuntu CI matrix passed. Validation on the university laboratory machine remains a separate submission check.
+
+AI assistance was used to implement and revise the code, tests and documentation. The reported builds and command results were executed against the actual project, and the history records the real implementation stages.
 
 - Kotlin JVM documentation: https://kotlinlang.org/docs/jvm-get-started.html
 - Gradle Wrapper and application plugin: https://docs.gradle.org/8.14.3/userguide/gradle_wrapper.html and https://docs.gradle.org/8.14.3/userguide/application_plugin.html
